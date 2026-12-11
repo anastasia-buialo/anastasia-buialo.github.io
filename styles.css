@@ -1513,3 +1513,14 @@ body[data-theme="dark"]:has(main > .hero) {
 /* Running text inside the panels: one size (16px), same as "Om meg" */
 .vw-intro, .approach-lead { font-size: 16px; line-height: 1.6; max-width: 60ch; }
 .side-copy { font-size: 16px; line-height: 1.6; max-width: 60ch; }
+
+/* Contact: readable measure, placed on modules 2-4 like the sections */
+.contact-h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; max-width: 28ch; }
+@media (min-width: 901px) {
+  .contact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contact > * { grid-column: 2 / -1; padding-left: 16px; min-width: 0; }
+  .contact > .footer-credits { grid-column: 1 / -1; padding-left: 0; }
+  /* Inner list in "Other work": lines from the grid line, text inset */
+  .disclosure > .acc-panel > .vw-accordion:not(.rows):not(.index) { padding-left: 0; }
+  .vw-accordion > .acc-head { padding-left: 16px; }
+}
