@@ -1469,7 +1469,11 @@ body[data-theme="dark"]:has(main > .hero) {
   .accordion > .acc-head, .disclosure > .acc-head, .open-head { padding-left: 16px; }
   .accordion > .acc-head { padding-top: 40px; padding-bottom: 40px; }
   .acc-panel { padding-left: 64px; }
-  .disclosure > .acc-panel { padding-left: 16px; }
+  /* Lines run from the grid line; only the text is inset */
+  .disclosure > .acc-panel { padding-left: 0; }
+  .disclosure > .acc-panel > :not(.rows):not(.index) { padding-left: 16px; }
+  .disclosure > .acc-panel .row > :first-child,
+  .disclosure > .acc-panel .index-row > :first-child { padding-left: 16px; }
 }
 
 /* Needs room for a full module per link plus the two toggles */
@@ -1500,3 +1504,12 @@ body[data-theme="dark"]:has(main > .hero) {
   .header-inner:has(.nav-links) .nav-links { display: contents; }
   .header-inner:has(.nav-links) .seg { align-self: center; margin-right: 12px; }
 }
+
+/* One line per block: the rule above the heading is enough */
+.disclosure > .open-head + .acc-panel .rows,
+.disclosure > .open-head + .acc-panel .skills-block { border-top: none; margin-top: 0; }
+.disclosure > .open-head + .acc-panel { padding-bottom: 40px; }
+
+/* Running text inside the panels: one size (16px), same as "Om meg" */
+.vw-intro, .approach-lead { font-size: 16px; line-height: 1.6; max-width: 60ch; }
+.side-copy { font-size: 16px; line-height: 1.6; max-width: 60ch; }
