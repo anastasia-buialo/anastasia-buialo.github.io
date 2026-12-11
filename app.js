@@ -89,8 +89,6 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     var links = document.getElementById(btn.getAttribute('aria-controls'));
     if (links) links.classList.toggle('open', open);
-    var caret = btn.querySelector('.caret');
-    if (caret) caret.textContent = open ? '▴' : '▾';
   }
 
   document.addEventListener('click', function (e) {
