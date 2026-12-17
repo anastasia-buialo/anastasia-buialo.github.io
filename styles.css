@@ -7,7 +7,7 @@
 
 /* ---------- Tokens ------------------------------------------ */
 :root {
-  --bg: #d6d6d2;
+  --bg: #e3e3df;
   --ink: #17171b;
   --big: #17171b;
   --body: #17171b;
@@ -21,7 +21,7 @@
   --line3: rgba(0, 0, 0, 0.18);
   --line4: rgba(0, 0, 0, 0.4);
   --wash: rgba(0, 0, 0, 0.02);
-  --header-bg: rgba(214, 214, 210, 0.88);
+  --header-bg: rgba(227, 227, 223, 0.88);
   --dot: rgba(23, 23, 27, 0.45);
   --dot2: rgba(23, 23, 27, 0.38);
   --dot3: rgba(23, 23, 27, 0.3);
@@ -1816,4 +1816,20 @@ body[data-theme="dark"]:has(main.case) { --line3: rgba(255, 255, 255, 0.08); }
   .case .case-hero .plate--hero .plate-imgs { margin-left: 0; }
   /* Finding and recommendation rows get the full width of modules 2-4 */
   .case .story-body:has(.rec-row) { grid-column: 2 / -1; padding-right: 0; }
+}
+
+/* Centred case pages: text in modules 2-3, pictures three modules wide and centred on the page */
+@media (min-width: 901px) {
+  .case .story-label, .case .story-body, .case .learnings, .case .case-value-h2, .case .value-grid,
+  .case .story-part .num, .case .story-part .part-title { grid-column: 2 / span 2; padding-left: 16px; padding-right: 16px; }
+  .case .story-row > ul.learnings { padding-left: calc(16px + 1.2em); }
+  .case .plate .plate-imgs,
+  .case .plate--wide .plate-imgs,
+  .case .plate figcaption,
+  .case .plate--wide figcaption { grid-column: 1 / -1; width: 75%; justify-self: center; margin-left: 0; padding-left: 0; }
+  .case .story-body:has(.rec-row) { grid-column: 1 / -1; width: 75%; justify-self: center; padding-left: 0; padding-right: 0; }
+  /* Hero spans the grid but never pushes the title off the first screen */
+  .case .case-hero .plate--hero .plate-imgs { display: flex; align-items: center; max-height: 62vh; overflow: hidden; width: 100%; }
+  .case .case-hero .plate--hero figcaption { width: auto; }
+  .case .case-hero .plate--hero .plate-imgs img { flex: 0 0 100%; width: 100%; height: auto; }
 }
