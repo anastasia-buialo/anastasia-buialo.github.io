@@ -1800,6 +1800,7 @@ body[data-theme="dark"]:has(main.case) { --line3: rgba(255, 255, 255, 0.08); }
 .case .story-body > p,
 .case ul.learnings,
 .case .value-item,
+.case .list-num,
 .case .rec-problem,
 .case .rec-fix,
 .case .quote blockquote { font-size: clamp(17px, 1.3vw, 18px); line-height: 1.55; }
@@ -1815,7 +1816,6 @@ body[data-theme="dark"]:has(main.case) { --line3: rgba(255, 255, 255, 0.08); }
   .case .plate--wide figcaption { grid-column: 2 / span 2; padding-left: 16px; }
   .case .case-hero .plate--hero .plate-imgs { margin-left: 0; }
   /* Finding and recommendation rows get the full width of modules 2-4 */
-  .case .story-body:has(.rec-row) { grid-column: 2 / -1; padding-right: 0; }
 }
 
 /* Centred case pages: text in modules 2-3, pictures three modules wide and centred on the page */
@@ -1827,9 +1827,23 @@ body[data-theme="dark"]:has(main.case) { --line3: rgba(255, 255, 255, 0.08); }
   .case .plate--wide .plate-imgs,
   .case .plate figcaption,
   .case .plate--wide figcaption { grid-column: 1 / -1; width: 75%; justify-self: center; margin-left: 0; padding-left: 0; }
-  .case .story-body:has(.rec-row) { grid-column: 1 / -1; width: 75%; justify-self: center; padding-left: 0; padding-right: 0; }
   /* Hero spans the grid but never pushes the title off the first screen */
   .case .case-hero .plate--hero .plate-imgs { display: flex; align-items: center; max-height: 62vh; overflow: hidden; width: 100%; }
   .case .case-hero .plate--hero figcaption { width: auto; }
   .case .case-hero .plate--hero .plate-imgs img { flex: 0 0 100%; width: 100%; height: auto; }
 }
+
+/* Finding above, what to do under it: the rows stay in the text column and line up with the heading */
+.case .rec-row { display: block; }
+.case .rec-problem { margin-bottom: 6px; }
+
+/* Story pictures open at full size, for dense screenshots on small screens */
+.plate-zoom { display: block; cursor: zoom-in; }
+.plate-zoom:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* Plain lists in the story get round bullets, like the learnings */
+.case ul.list-num { list-style: disc; padding-left: 1.2em; gap: 10px; }
+.case ul.list-num li { padding-left: 4px; }
+.case ul.list-num li::marker { color: var(--acc); }
+.case .case-hero .plate--hero { width: 100%; max-width: none; align-self: stretch; }
+.case ul.learnings li::marker { color: var(--acc); }
