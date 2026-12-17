@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norsk legemiddelhåndbok, navigation, search &amp; design system · Anastasia Buialo</title>
+<meta name="description" content="Norsk legemiddelhåndbok: a new design for navigation, search and article pages in a large clinical reference work, delivered as a design system and a coded prototype. UX designer, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/avatar.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light" data-lang="no">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('ab-portfolio-theme');
+    if (t === 'dark' || t === 'light') document.body.dataset.theme = t;
+    var l = localStorage.getItem('ab-portfolio-lang');
+    if (l === 'en' || l === 'no') { document.body.dataset.lang = l; document.documentElement.lang = l; }
+  } catch (e) {}
+})();
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+<div class="lang-block lang-en" lang="en">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html#work-en" class="wordmark">← Back</a>
+      <nav class="nav nav--case">
+        <div class="seg" role="group" aria-label="Language">
+          <button class="seg-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          <button class="seg-btn" type="button" data-set-lang="no" aria-pressed="true">NO</button>
+        </div>
+        <div class="seg seg--theme" role="group" aria-label="Theme">
+          <button class="seg-btn seg-btn--theme" type="button" data-set-theme="light" aria-pressed="true">light</button>
+          <button class="seg-btn seg-btn--theme" type="button" data-set-theme="dark" aria-pressed="false">dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case">
+
+    <section class="case-hero">
+      <h1 class="case-h1">Make a vast reference work quick to look things up in</h1>
+      <p class="case-summary">Norsk legemiddelhåndbok is the Norwegian handbook on medicines and treatment, written for health personnel. I designed new navigation, search and article pages, and delivered them as a design system and a prototype in code.</p>
+      <figure class="plate plate--hero">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-hero.webp" alt="The new article page on desktop and the front page on mobile" width="1440" height="811">
+        </div>
+      </figure>
+      <dl class="case-facts">
+        <div><dt>Client</dt><dd>Foreningen for utgivelse av Norsk legemiddelhåndbok, 2026</dd></div>
+        <div><dt>Role</dt><dd>UX designer, Netlife. I also built the prototype.</dd></div>
+        <div><dt>Worked with</dt><dd>The handbook's editors, and the developers who build the new publishing system.</dd></div>
+        <div><dt>Focus</dt><dd>Navigation, search, long article pages and a design system.</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section case-section--story">
+
+      <div class="story-row">
+        <p class="story-label">Problem</p>
+        <div class="story-body">
+          <p>People who open the handbook are usually looking for one thing: a dose, a side effect or a first choice of treatment. They are often at work, and they want the answer fast.</p>
+          <p>The content is large and deep. The front page listed 25 therapy areas and 12 general chapters, and an active substance such as alfentanil sat six levels down. The handbook had moved to a new publishing system, but the navigation was the same. In search results it was hard to tell an active substance from a chapter.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-before-after.webp" alt="The front page before and now" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Before: four entry points, with the search field in the middle of the page. Now: search at the top and every therapy area right below it.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">Approach</p>
+        <div class="story-body">
+          <p>I sketched several directions and built the most promising ones as a clickable prototype in HTML, CSS and JavaScript. It uses real content from the handbook, such as the chapter on hypertension and the entry on metoprolol.</p>
+          <p>That let the editors and me try each solution the way it actually behaves, with real word lengths and real depth, and choose a direction together.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">One menu</p>
+        <div class="story-body">
+          <p class="diagnosis">One side menu takes you from therapy area to active substance.</p>
+          <p>The menu has four levels: therapy area, condition, drug group and active substance. It shows where you are, and it tells conditions, drug groups and substances apart, so you can see what kind of page you are heading for before you open it.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-menu.webp" alt="The side menu at its four levels" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>The side menu at each of its four levels: therapy area, condition, drug group, active substance.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">Search</p>
+        <div class="story-body">
+          <p>Search is the main way in, so the search field stays at the top of every page. Suggestions appear as you type, sorted by relevance, and each one is labelled with its type: active substance, drug group or chapter.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">Long articles</p>
+        <div class="story-body">
+          <p>The articles are long, and they should be. So the line "On this page" follows you as you scroll. It shows which section you are reading, and takes you to another one in two taps.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-motion.webp" alt="An article page on desktop and on mobile" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>The article on hypertension on desktop and mobile, with "On this page" following along.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-pages.webp" alt="Chapter page and article page on desktop, and the menu open on mobile" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Chapter page and article page on desktop, and the menu open on mobile. Screens from the prototype.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">Design system</p>
+        <div class="story-body">
+          <p>I delivered a design system in Figma alongside the prototype: typography, colours, and the components for search, tables and the side menu. One typeface, Tiempos Text, in three weights from 15 to 40 px. It copes with long clinical words such as "betareseptorantagonister".</p>
+          <p>The values are measured from the site as it is today, so the new parts fit what is already built. Accessibility is built into the prototype.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-system.webp" alt="Typography, colours, search with suggestions, a product table and the side menu" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Typography and colours, and the components for search, tables and the side menu.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">AI in the process</p>
+        <div class="story-body">
+          <p>AI was a working tool the whole way. I used it to build and change the prototype quickly, to make components and variants in Figma, and to keep design and code the same.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">Result</p>
+        <div class="story-body">
+          <p>The handbook has a new direction for navigation, search and article pages, and the new front page is live on legemiddelhandboka.no.</p>
+          <p>The prototype shows how everything fits together, with states and details that do not fit in a sketch. The developers build from it in the new publishing system.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">Next</p>
+        <div class="story-body">
+          <p>Two things remain before the rest is built:</p>
+          <ul class="learnings">
+            <li>Test the solution with health personnel.</li>
+            <li>Settle the tables for products and package sizes with the editors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section--footer">
+      <p class="note">A pilot for Foreningen for utgivelse av Norsk legemiddelhåndbok. Happy to walk through the prototype over a coffee: <a href="mailto:anastasia.buialo@gmail.com" class="link">anastasia.buialo@gmail.com</a></p>
+      <p class="case-links"><a class="pill" href="https://www.legemiddelhandboka.no/" target="_blank" rel="noopener">legemiddelhandboka.no</a></p>
+      <p class="field-label case-more-label">More cases</p>
+      <ul class="case-more">
+        <li><a href="tiltakshandboka.html">Tiltakshåndboka<span>2026</span></a></li>
+        <li><a href="finaut.html">FinAut<span>2026</span></a></li>
+        <li><a href="fagskolen.html">Fagskolen Diakonova<span>2026</span></a></li>
+        <li><a href="coptikk.html">c)optikk<span>2025</span></a></li>
+        <li><a href="otovo-solar-planner.html">Otovo Solar Planner<span>2023</span></a></li>
+        <li><a href="index.html#work-en">All work</a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<!-- ============================== NORWEGIAN ============================== -->
+<div class="lang-block lang-no" lang="no">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html#work-no" class="wordmark">← Tilbake</a>
+      <nav class="nav nav--case">
+        <div class="seg" role="group" aria-label="Språk">
+          <button class="seg-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          <button class="seg-btn" type="button" data-set-lang="no" aria-pressed="true">NO</button>
+        </div>
+        <div class="seg seg--theme" role="group" aria-label="Tema">
+          <button class="seg-btn seg-btn--theme" type="button" data-set-theme="light" aria-pressed="true">lys</button>
+          <button class="seg-btn seg-btn--theme" type="button" data-set-theme="dark" aria-pressed="false">mørk</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container case">
+
+    <section class="case-hero">
+      <h1 class="case-h1">Gjør et stort oppslagsverk raskt å slå opp i</h1>
+      <p class="case-summary">Norsk legemiddelhåndbok er oppslagsverket om legemidler og behandling, skrevet for helsepersonell. Jeg designet ny navigasjon, nytt søk og nye artikkelsider, og leverte det som et designsystem og en prototype i kode.</p>
+      <figure class="plate plate--hero">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-hero.webp" alt="Den nye artikkelsiden på desktop og forsiden på mobil" width="1440" height="811">
+        </div>
+      </figure>
+      <dl class="case-facts">
+        <div><dt>Kunde</dt><dd>Foreningen for utgivelse av Norsk legemiddelhåndbok, 2026</dd></div>
+        <div><dt>Rolle</dt><dd>UX-designer, Netlife. Jeg bygde også prototypen.</dd></div>
+        <div><dt>Jobbet med</dt><dd>Redaksjonen i håndboka, og utviklerne som bygger det nye publiseringssystemet.</dd></div>
+        <div><dt>Fokus</dt><dd>Navigasjon, søk, lange artikkelsider og designsystem.</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section case-section--story">
+
+      <div class="story-row">
+        <p class="story-label">Problem</p>
+        <div class="story-body">
+          <p>Den som slår opp i håndboka, leter som regel etter en bestemt ting: en dosering, en bivirkning eller et førstevalg. Ofte midt i en arbeidsdag, og svaret skal komme fort.</p>
+          <p>Innholdet er stort og dypt. Forsiden hadde 25 terapiområder og 12 generelle kapitler, og et virkestoff som alfentanil lå seks nivåer ned. Håndboka var flyttet over på et nytt publiseringssystem, men navigasjonen var den samme. I søket var det vanskelig å se forskjell på et virkestoff og et kapittel.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-before-after.webp" alt="Forsiden før og nå" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">Framgangsmåte</p>
+        <div class="story-body">
+          <p>Jeg skisset flere retninger og bygde de mest lovende i en klikkbar prototype i HTML, CSS og JavaScript. Den bruker ekte innhold fra håndboka, som kapitlet om hypertensjon og omtalen av metoprolol.</p>
+          <p>Da kunne redaksjonen og jeg prøve løsningene slik de faktisk oppfører seg, med ekte ordlengder og ekte dybde, og velge retning sammen.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">En meny</p>
+        <div class="story-body">
+          <p class="diagnosis">En sidemeny tar deg fra terapiområde til virkestoff.</p>
+          <p>Menyen har fire nivåer: terapiområde, tilstand, legemiddelgruppe og virkestoff. Den viser hvor du er, og skiller mellom tilstander, legemiddelgrupper og virkestoff, så du ser hva slags side du er på vei til før du åpner den.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-menu.webp" alt="Sidemenyen på de fire nivåene" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Sidemenyen på hvert av de fire nivåene: terapiområde, tilstand, legemiddelgruppe, virkestoff.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">Søk</p>
+        <div class="story-body">
+          <p>Søket er hovedinngangen, så søkefeltet følger med øverst på alle sider. Forslagene kommer mens du skriver, sortert etter relevans, og hvert forslag er merket med type: virkestoff, legemiddelgruppe eller kapittel.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">Lange artikler</p>
+        <div class="story-body">
+          <p>Artiklene er lange, og det skal de være. Derfor følger linja «På denne siden» med når du scroller. Den viser hvilket avsnitt du leser, og tar deg til et annet med to trykk.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-motion.webp" alt="En artikkelside på desktop og på mobil" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Artikkelen om hypertensjon på desktop og mobil, der «På denne siden» følger med.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-pages.webp" alt="Kapittelside og artikkelside på desktop, og menyen åpen på mobil" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Kapittelside og artikkelside på desktop, og menyen åpen på mobil. Skjermbilder fra prototypen.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">Designsystem</p>
+        <div class="story-body">
+          <p>Sammen med prototypen leverte jeg et designsystem i Figma: typografi, farger og komponentene for søk, tabeller og sidemeny. En skriftfamilie, Tiempos Text, i tre vekter fra 15 til 40 px. Den tåler lange fagord som betareseptorantagonister.</p>
+          <p>Verdiene er målt fra nettsiden slik den er i dag, så det nye passer inn i det som alt er bygget. Tilgjengelighet er bygd inn i prototypen.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-imgs">
+          <img src="assets/cases/lmh-system.webp" alt="Typografi, farger, søk med forslag, en preparattabell og sidemenyen" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Typografi og farger, og komponentene for søk, tabeller og sidemeny.</figcaption>
+      </figure>
+
+      <div class="story-row">
+        <p class="story-label">KI i prosessen</p>
+        <div class="story-body">
+          <p>KI var et arbeidsverktøy hele veien. Jeg brukte det til å bygge og endre prototypen raskt, til å lage komponenter og varianter i Figma, og til å holde design og kode like.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">Resultat</p>
+        <div class="story-body">
+          <p>Håndboka har fått en ny retning for navigasjon, søk og artikkelsider, og den nye forsiden er ute på legemiddelhandboka.no.</p>
+          <p>Prototypen viser hvordan alt henger sammen, med tilstander og detaljer som ikke får plass i en skisse. Utviklerne bygger videre fra den i det nye publiseringssystemet.</p>
+        </div>
+      </div>
+
+      <div class="story-row">
+        <p class="story-label">Neste steg</p>
+        <div class="story-body">
+          <p>To ting gjenstår før resten bygges:</p>
+          <ul class="learnings">
+            <li>Teste løsningen med helsepersonell.</li>
+            <li>Avklare tabellene for preparater og pakninger med redaksjonen.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section--footer">
+      <p class="note">En pilot for Foreningen for utgivelse av Norsk legemiddelhåndbok. Jeg går gjerne gjennom prototypen over en kaffe: <a href="mailto:anastasia.buialo@gmail.com" class="link">anastasia.buialo@gmail.com</a></p>
+      <p class="case-links"><a class="pill" href="https://www.legemiddelhandboka.no/" target="_blank" rel="noopener">legemiddelhandboka.no</a></p>
+      <p class="field-label case-more-label">Flere caser</p>
+      <ul class="case-more">
+        <li><a href="tiltakshandboka.html">Tiltakshåndboka<span>2026</span></a></li>
+        <li><a href="finaut.html">FinAut<span>2026</span></a></li>
+        <li><a href="fagskolen.html">Fagskolen Diakonova<span>2026</span></a></li>
+        <li><a href="coptikk.html">c)optikk<span>2025</span></a></li>
+        <li><a href="otovo-solar-planner.html">Otovo Solar Planner<span>2023</span></a></li>
+        <li><a href="index.html#work-no">Alle prosjekter</a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

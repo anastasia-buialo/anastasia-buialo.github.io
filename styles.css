@@ -1524,3 +1524,274 @@ body[data-theme="dark"]:has(main > .hero) {
   .disclosure > .acc-panel > .vw-accordion:not(.rows):not(.index) { padding-left: 0; }
   .vw-accordion > .acc-head { padding-left: 16px; }
 }
+
+/* ============================================================
+   Case pages on the module grid
+   Same four modules as the home page. Title across modules 1-3,
+   summary in 3-4, labels in module 1, text in 2-3, pictures
+   across 2-4 with their caption in module 1.
+   ============================================================ */
+body:has(main.case) {
+  --container: 1392px;
+  --pad-x: clamp(20px, 6vw, 72px);
+  --section-y: clamp(64px, 8vw, 120px);
+  --line3: rgba(0, 0, 0, 0.1);
+}
+body[data-theme="dark"]:has(main.case) { --line3: rgba(255, 255, 255, 0.08); }
+
+/* Hero */
+.case .case-hero { padding: clamp(48px, 6vw, 88px) 0 var(--section-y); }
+.case .case-h1 {
+  font-size: clamp(32px, 4.6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.case .case-summary {
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.5;
+  margin: 24px 0 0;
+  max-width: 34em;
+}
+
+/* Facts: one cell per module */
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 0;
+  margin: 24px 0 0;
+}
+.case-facts > div { padding-right: 16px; }
+.case-facts dt {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mut);
+  margin-bottom: 8px;
+}
+.case-facts dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+
+@media (max-width: 560px) {
+  .case-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .case-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line3); }
+  .case-facts dt { margin: 0; line-height: 1.7; }
+}
+
+/* Plates: the pictures of the work */
+.plate { margin: 0; }
+.plate-imgs { display: grid; gap: 12px; background: var(--tag-bg); }
+.plate-imgs img { display: block; width: 100%; height: auto; }
+.plate--pair .plate-imgs, .plate--quad .plate-imgs { background: none; }
+.plate--crop .plate-imgs img { aspect-ratio: 3 / 2; object-fit: cover; object-position: left top; }
+.plate--strip .plate-imgs img { aspect-ratio: 5 / 2; object-fit: cover; object-position: left top; }
+.plate figcaption {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mut);
+  margin: 12px 0 0;
+  max-width: 44em;
+  text-wrap: pretty;
+}
+.case .case-hero .plate { margin-top: clamp(32px, 5vw, 64px); }
+.case-section--story > .plate { margin-top: 8px; margin-bottom: clamp(40px, 5vw, 64px); }
+/* Small screens: pictures run edge to edge */
+@media (max-width: 900px) {
+  .case .plate { margin-left: calc(-1 * var(--pad-x)); margin-right: calc(-1 * var(--pad-x)); }
+  .case .plate figcaption { padding: 0 var(--pad-x); }
+  .plate--pair .plate-imgs, .plate--quad .plate-imgs { gap: 8px; }
+}
+
+/* The one entrance on the page: the hero picture is uncovered from the top */
+@media (prefers-reduced-motion: no-preference) {
+  .plate--hero .plate-imgs {
+    clip-path: inset(0);
+    transition: clip-path 700ms var(--ease-out);
+    @starting-style { clip-path: inset(0 0 100% 0); }
+  }
+}
+
+/* Otovo figures */
+.case .stat-strip { border-top: none; padding-top: 0; margin-top: 40px; }
+
+/* Sections */
+.case .case-section,
+.case .case-section--footer { border-top: 1px solid var(--ink); padding: 32px 0 var(--section-y); }
+.case .case-value-h2 {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  margin: 0 0 24px;
+}
+.case .value-grid { display: block; margin: 0; }
+.case .value-item {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line3);
+  max-width: none;
+}
+.case .value-item:first-child { border-top: none; padding-top: 0; }
+
+/* Story */
+.case .story-row,
+.case .story-row:first-child,
+.case .story-row--last { display: block; position: relative; padding: 28px 0 40px; border-top: none; }
+.case .story-row::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  border-top: 1px solid var(--line3);
+}
+.case .case-section--story > .story-row:first-child { padding-top: 0; }
+.case .case-section--story > .story-row:first-child::before,
+.case .story-part + .story-row::before { display: none; }
+.case .story-part + .story-row { padding-top: 24px; }
+.case .story-label { width: auto; font-weight: 500; color: var(--mut); margin: 0 0 12px; }
+.case .story-body, .case .learnings { max-width: 40em; }
+.case .story-body > p:last-child { margin-bottom: 0; }
+.case .story-body > p.diagnosis {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0 0 24px;
+}
+.case .story-part {
+  display: block;
+  border-top: 1px solid var(--ink);
+  margin: clamp(24px, 4vw, 56px) 0 0;
+  padding: 32px 0 0;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.case .story-part:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+.case .story-part .num {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin: 0 0 8px;
+}
+.case .rec-problem { color: var(--mut); }
+
+/* Footer: note, links, the other cases */
+.case .case-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; }
+.case .case-more { list-style: none; margin: 0; padding: 0; }
+.case .case-more a {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line3);
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.9vw, 26px);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--t-color) var(--ease-out);
+}
+.case .case-more a span { font-family: var(--font-body); font-size: 14px; color: var(--mut); align-self: center; white-space: nowrap; }
+.case .case-more a:active { color: var(--acc); }
+@media (hover: hover) and (pointer: fine) {
+  .case .case-more a:hover { color: var(--acc); }
+}
+.case .case-more-label { margin: clamp(48px, 6vw, 80px) 0 12px; color: var(--mut); }
+
+@media (min-width: 901px) {
+  .case .case-hero,
+  .case .case-section,
+  .case .case-section--footer,
+  .case .story-row,
+  .case .story-row:first-child,
+  .case .story-row--last,
+  .case .story-part,
+  .case .plate {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+  }
+  .case .case-hero > *,
+  .case .case-section > *,
+  .case .case-section--footer > * { grid-column: 1 / -1; min-width: 0; }
+
+  .case .case-h1 { grid-column: 1 / span 3; padding-right: 24px; }
+  .case .case-summary { grid-column: 3 / -1; padding-left: 16px; margin-top: 40px; max-width: none; }
+  .case-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case-facts > div { padding: 0 16px; }
+  .case-facts > div:first-child { padding-left: 0; }
+  .case .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .case .stat-strip > div { padding: 0 16px; }
+  .case .stat-strip > div:first-child { padding-left: 0; }
+
+  .case .case-value-h2 { grid-column: 1; margin: 0; padding-right: 16px; }
+  .case .value-grid { grid-column: 2 / -1; }
+  .case .value-item { padding-left: 16px; padding-right: 25%; }
+
+  .case .story-row::before { left: 25%; }
+  .case .story-label { grid-column: 1; margin: 0; padding-right: 16px; }
+  .case .story-body, .case .learnings { grid-column: 2 / span 2; padding-left: 16px; max-width: none; }
+  .case .story-body > p, .case .learnings li { max-width: 40em; }
+  .case .story-part .num { grid-column: 1; margin: 0; padding-top: 0.9em; }
+  .case .story-part .part-title { grid-column: 2 / -1; padding-left: 16px; }
+
+  /* Pictures across modules 2-4, caption in module 1 */
+  .case .plate .plate-imgs { grid-column: 2 / -1; grid-row: 1; }
+  .case .plate figcaption { grid-column: 1; grid-row: 1; margin: 0; padding-right: 24px; }
+  .case .plate--hero .plate-imgs,
+  .case .plate--wide .plate-imgs { grid-column: 1 / -1; }
+  .case .plate--wide figcaption { grid-column: 1 / span 2; grid-row: 2; margin-top: 12px; }
+  .plate--pair .plate-imgs, .plate--quad .plate-imgs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+  .case .case-section--footer > .note,
+  .case .case-section--footer > .case-links { grid-column: 2 / -1; padding-left: 16px; }
+  .case .case-more-label { grid-column: 1; grid-row: 3; margin-top: clamp(48px, 6vw, 80px); }
+  .case .case-more { grid-column: 2 / -1; grid-row: 3; margin-top: clamp(48px, 6vw, 80px); }
+  .case .case-more a { padding-left: 16px; }
+  .case .case-more li:first-child a { border-top: none; padding-top: 0; }
+}
+
+
+/* Pictures first (chosen 17 Dec 2026). Hero picture on top edge to edge, text in modules 2-3,
+   headings above the text, pictures across all four modules. */
+.case .case-hero { display: flex; flex-direction: column; padding-top: 0; }
+.case .case-hero .plate--hero { order: -1; margin-top: 0; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.case .case-h1 { margin-top: clamp(32px, 5vw, 72px); }
+.case .case-facts { margin-top: clamp(32px, 4vw, 56px); padding-top: 24px; border-top: 1px solid var(--line3); }
+.case .story-label, .case .case-value-h2 {
+  font-size: clamp(20px, 1.8vw, 24px); font-weight: 500; color: var(--ink);
+  text-transform: none; letter-spacing: -0.005em; margin: 0 0 16px; padding: 0;
+}
+.case .story-row::before { display: none; }
+.case .story-row, .case .story-row:first-child, .case .story-row--last { padding: 0 0 clamp(40px, 5vw, 64px); }
+.case .case-section--story > .plate { margin-top: 0; margin-bottom: clamp(48px, 6vw, 88px); }
+@media (min-width: 901px) {
+  .case .case-h1 { padding: 0; max-width: 16em; }
+  .case .case-summary { padding: 0; margin-top: 24px; max-width: 34em; font-size: 20px; }
+  .case .story-label, .case .story-body, .case .learnings,
+  .case .case-value-h2, .case .value-grid,
+  .case .story-part .num, .case .story-part .part-title { grid-column: 2 / span 2; padding-left: 16px; padding-right: 16px; }
+  .case .value-item { padding-left: 0; padding-right: 0; }
+  .case .story-part .num { padding-top: 0; margin-bottom: 8px; }
+  .case .plate .plate-imgs { grid-column: 1 / -1; grid-row: 1; }
+  .case .plate figcaption, .case .plate--wide figcaption { grid-column: 1 / span 2; grid-row: 2; margin: 10px 0 0; padding: 0; }
+}
+/* The hero picture bleeds to the window edge; its caption stays on the grid */
+.case .case-hero .plate--hero { display: block; }
+.case .case-hero .plate--hero figcaption { margin: 10px auto 0; padding: 0 var(--pad-x); max-width: var(--container); box-sizing: border-box; }
+/* Lists in the story are real lists */
+.case ul.learnings { list-style: disc; padding-left: 1.2em; gap: 8px; font-size: inherit; line-height: inherit; flex: none; }
+.case ul.learnings li { padding-left: 4px; }
+.case ul.learnings li::marker { color: var(--mut); }
+@media (min-width: 901px) { .case .story-row > ul.learnings { padding-left: calc(16px + 1.2em); } }
+/* The old flex gap must not shift the grid columns */
+@media (min-width: 901px) {
+  .case .story-row, .case .story-row:first-child, .case .story-row--last { gap: 0; }
+  .case .story-label { margin-bottom: 24px; }
+}
